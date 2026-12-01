@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CINEMATRIX is an independent platform to discover films, shows and anime, check ratings, read reviews and keep a personal watchlist.">
+  <meta name="theme-color" content="#120a1f">
+  <title>CINEMATRIX | Discover what to watch</title>
+ <link rel="stylesheet" href="style.css">
+ <script src="script.js" defer></script>
+
+<link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body id="top">
+
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<!-- ============ HEADER ============ -->
+<header id="site-header" class="site-header">
+  <div class="header-inner">
+
+    <!-- Logo: text + grid mark built from spans (no external image) -->
+    <a id="site-logo" class="logo" href="#home" data-nav="home" aria-label="CINEMATRIX home">
+      <span class="logo-mark" aria-hidden="true">
+        <span class="logo-cell"></span><span class="logo-cell"></span><span class="logo-cell"></span>
+        <span class="logo-cell"></span><span class="logo-cell logo-cell-lit"></span><span class="logo-cell"></span>
+        <span class="logo-cell"></span><span class="logo-cell"></span><span class="logo-cell"></span>
+      </span>
+      <span class="logo-text"><span class="logo-cine">CINE</span><span class="logo-matrix">MATRIX</span></span>
+    </a>
+
+    <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open main menu">
+      <span class="nav-toggle-bar" aria-hidden="true"></span>
+      <span class="nav-toggle-bar" aria-hidden="true"></span>
+      <span class="nav-toggle-bar" aria-hidden="true"></span>
+    </button>
+
+    <div id="nav-panel" class="nav-panel">
+      <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#home" data-nav="home" aria-current="page">Home</a></li>
+          <li><a class="nav-link" href="#movies" data-nav="browse" data-type="movie">Movies</a></li>
+          <li><a class="nav-link" href="#movies" data-nav="browse" data-type="tv">TV Shows</a></li>
+          <li><a class="nav-link" href="#movies" data-nav="browse" data-type="anime">Anime</a></li>
+          <li><a class="nav-link" href="#genres" data-nav="genres">Explore Genres</a></li>
+          <li><a class="nav-link" href="#top10" data-nav="top10">Top 10 Lists</a></li>
+          <li>
+            <a class="nav-link" href="#profile" data-nav="watchlist">My Watchlist
+              <span id="watchlist-counter" class="counter-badge" aria-live="polite">0<span class="visually-hidden"> titles saved</span></span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <form id="header-search-form" class="search-form" role="search" aria-label="Site search">
+        <label for="header-search-input" class="visually-hidden">Search titles, cast or genres</label>
+        <input id="header-search-input" name="q" type="search" placeholder="Search titles, cast or genres" autocomplete="off">
+        <button type="submit" class="btn btn-icon" aria-label="Search">
+          <span aria-hidden="true">&#9906;</span>
+        </button>
+      </form>
+
+      <!-- Shown when logged out -->
+      <div id="auth-guest" class="auth-actions">
+        <button type="button" id="btn-open-login" class="btn btn-ghost" data-open-dialog="login-dialog">Login</button>
+        <button type="button" id="btn-open-signup" class="btn btn-primary" data-open-dialog="signup-dialog">Sign Up</button>
+      </div>
+
+      <!-- Shown after authentication -->
+      <div id="user-menu" class="user-menu" hidden>
+        <button type="button" id="user-menu-toggle" class="btn btn-ghost user-menu-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="user-menu-list">
+          <span id="user-menu-avatar" class="avatar" aria-hidden="true">U</span>
+          <span id="user-menu-name">Account</span>
+        </button>
+        <ul id="user-menu-list" class="user-menu-list" hidden>
+          <li><a href="#profile" data-nav="profile" data-profile-tab="watchlist">My Watchlist</a></li>
+          <li><a href="#profile" data-nav="profile" data-profile-tab="ratings">My Ratings</a></li>
+          <li><a href="#profile" data-nav="profile" data-profile-tab="reviews">My Reviews</a></li>
+          <li><a href="#profile" data-nav="profile" data-profile-tab="settings">Account Settings</a></li>
+          <li><button type="button" id="btn-logout-menu" class="menu-button">Logout</button></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Global status / toast region (non-blocking, no pop-ups) -->
+<div id="toast-region" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<main id="main-content" tabindex="-1">
+
+  <!-- ================= HOME VIEW ================= -->
+  <div id="view-home" class="view" data-view="home">
+
+    <!-- A. HERO -->
+    <section id="hero" class="hero" aria-labelledby="hero-heading">
+      <div class="hero-inner">
+        <h1 id="hero-heading" class="hero-title">Welcome to CINEMATRIX</h1>
+        <p class="hero-text">Find your next film, series or anime. Browse by genre or mood, check ratings, read honest reviews and keep a watchlist, without ads or clutter.</p>
+        <form id="hero-search-form" class="search-form search-form-large" role="search" aria-label="Search from the home page">
+          <label for="hero-search-input" class="visually-hidden">Search for a title, actor or genre</label>
+          <input id="hero-search-input" name="q" type="search" placeholder="Try “thriller”, “Studio Ghibli” or a movie title" autocomplete="off">
+          <button type="submit" class="btn btn-primary">Search</button>
+        </form>
+        <div class="hero-actions">
+          <a id="btn-explore-movies" class="btn btn-primary" href="#movies" data-nav="browse" data-type="movie">Explore Movies</a>
+          <button id="btn-discover-random" class="btn btn-outline" type="button">Discover Something New</button>
+        </div>
+      </div>
+      <div id="hero-spotlight" class="hero-spotlight" aria-live="polite" aria-label="Random pick">
+        <!-- Rendered by script.js: random pick shown after "Discover Something New" -->
+      </div>
+    </section>
+
+    <!-- B. FEATURED -->
+    <section id="featured" class="section" aria-labelledby="featured-heading">
+      <div class="section-head">
+        <h2 id="featured-heading">Featured titles</h2>
+        <a class="section-link" href="#movies" data-nav="browse">See all titles</a>
+      </div>
+      <div id="featured-grid" class="card-grid" role="list" aria-live="polite">
+        <!-- Movie cards rendered by script.js from the dataset -->
+      </div>
+    </section>
+
+    <!-- C. POPULAR CATEGORIES -->
+    <section id="categories" class="section" aria-labelledby="categories-heading">
+      <div class="section-head">
+        <h2 id="categories-heading">Popular categories</h2>
+      </div>
+      <ul id="category-list" class="category-grid">
+        <li><a class="category-card" href="#movies" data-nav="browse" data-genre="action"><span class="category-name">Action</span><span class="category-desc">High-stakes and fast-moving</span></a></li>
+        <li><a class="category-card" href="#movies" data-nav="browse" data-genre="drama"><span class="category-name">Drama</span><span class="category-desc">Character-driven stories</span></a></li>
+        <li><a class="category-card" href="#movies" data-nav="browse" data-genre="comedy"><span class="category-name">Comedy</span><span class="category-desc">Laugh-out-loud picks</span></a></li>
+        <li><a class="category-card" href="#movies" data-nav="browse" data-genre="thriller"><span class="category-name">Thriller</span><span class="category-desc">Tense and gripping</span></a></li>
+        <li><a class="category-card" href="#movies" data-nav="browse" data-genre="sci-fi"><span class="category-name">Sci-Fi</span><span class="category-desc">Futures and big ideas</span></a></li>
+        <li><a class="category-card" href="#movies" data-nav="browse" data-genre="animation"><span class="category-name">Animation</span><span class="category-desc">For every age</span></a></li>
+        <li><a class="category-card" href="#movies" data-nav="browse" data-type="anime"><span class="category-name">Anime</span><span class="category-desc">Series and films from Japan</span></a></li>
+        <li><a class="category-card" href="#movies" data-nav="browse" data-type="short"><span class="category-name">Short Films</span><span class="category-desc">Big stories, small runtime</span></a></li>
+      </ul>
+    </section>
+
+    <!-- D. TOP 10 COLLECTIONS (home preview) -->
+    <section id="top10-preview" class="section" aria-labelledby="top10-preview-heading">
+      <div class="section-head">
+        <h2 id="top10-preview-heading">Top 10 collections</h2>
+        <a class="section-link" href="#top10" data-nav="top10">View all lists</a>
+      </div>
+      <!-- Collections come from the supplied Cinematrix collections data; rendered by script.js -->
+      <div id="top10-preview-grid" class="collection-grid" role="list"></div>
+    </section>
+
+    <!-- E. UPCOMING RELEASES -->
+    <section id="upcoming" class="section" aria-labelledby="upcoming-heading">
+      <div class="section-head">
+        <h2 id="upcoming-heading">Upcoming theatrical releases</h2>
+      </div>
+      <p class="section-note">These titles are not released yet. Ratings open after release.</p>
+      <div id="upcoming-grid" class="card-grid card-grid-upcoming" role="list">
+        <!-- Upcoming cards: show release date and "Coming soon" badge, never a rating -->
+      </div>
+    </section>
+
+    <!-- F. MOOD DISCOVERY -->
+    <section id="moods" class="section" aria-labelledby="moods-heading">
+      <div class="section-head">
+        <h2 id="moods-heading">What are you in the mood for?</h2>
+      </div>
+      <ul id="mood-list" class="mood-grid">
+        <li><button type="button" class="mood-card" data-mood="feel-good">Feel-good</button></li>
+        <li><button type="button" class="mood-card" data-mood="emotional">Emotional</button></li>
+        <li><button type="button" class="mood-card" data-mood="mind-bending">Mind-bending</button></li>
+        <li><button type="button" class="mood-card" data-mood="suspenseful">Suspenseful</button></li>
+        <li><button type="button" class="mood-card" data-mood="dark">Dark</button></li>
+        <li><button type="button" class="mood-card" data-mood="inspiring">Inspiring</button></li>
+        <li><button type="button" class="mood-card" data-mood="romantic">Romantic</button></li>
+        <li><button type="button" class="mood-card" data-mood="adventurous">Adventurous</button></li>
+        <li><button type="button" class="mood-card" data-mood="light-hearted">Light-hearted</button></li>
+        <li><button type="button" class="mood-card" data-mood="atmospheric">Atmospheric</button></li>
+      </ul>
+      <div id="mood-results" class="card-grid" role="list" aria-live="polite"></div>
+    </section>
+  </div>
+
+  <!-- ================= BROWSE VIEW ================= -->
+  <div id="view-browse" class="view" data-view="browse" hidden>
+    <section id="movies" class="section" aria-labelledby="browse-heading">
+      <div class="section-head">
+        <h1 id="browse-heading">Browse titles</h1>
+        <p id="browse-summary" class="section-note" role="status" aria-live="polite">Showing all titles</p>
+      </div>
+
+      <!-- Content-type tabs -->
+      <div id="type-tabs" class="chip-row" role="group" aria-label="Content type">
+        <button type="button" class="chip is-active" data-type="all" aria-pressed="true">All</button>
+        <button type="button" class="chip" data-type="movie" aria-pressed="false">Feature Films</button>
+        <button type="button" class="chip" data-type="animated" aria-pressed="false">Animated Movies</button>
+        <button type="button" class="chip" data-type="anime" aria-pressed="false">Anime</button>
+        <button type="button" class="chip" data-type="short" aria-pressed="false">Short Films</button>
+        <button type="button" class="chip" data-type="tv" aria-pressed="false">TV Shows</button>
+        <button type="button" class="chip" data-type="streaming" aria-pressed="false">Streaming Series</button>
+      </div>
+
+      <form id="filter-form" class="filter-form" aria-label="Filter and sort titles" novalidate>
+        <div class="field field-wide">
+          <label for="filter-search">Search</label>
+          <input id="filter-search" name="search" type="search" placeholder="Title, cast or keyword" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="filter-genre">Genre</label>
+          <select id="filter-genre" name="genre"><option value="">All genres</option></select>
+        </div>
+        <div class="field">
+          <label for="filter-mood">Mood</label>
+          <select id="filter-mood" name="mood"><option value="">Any mood</option></select>
+        </div>
+        <div class="field">
+          <label for="filter-language">Language / regional cinema</label>
+          <select id="filter-language" name="language"><option value="">All languages</option></select>
+        </div>
+        <div class="field">
+          <label for="filter-year">Release year</label>
+          <select id="filter-year" name="year"><option value="">Any year</option></select>
+        </div>
+        <div class="field">
+          <label for="filter-type">Content type</label>
+          <select id="filter-type" name="type">
+            <option value="">All types</option>
+            <option value="movie">Feature film</option>
+            <option value="animated">Animated movie</option>
+            <option value="anime">Anime</option>
+            <option value="short">Short film</option>
+            <option value="tv">TV show</option>
+            <option value="streaming">Streaming series</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="sort-by">Sort by</label>
+          <select id="sort-by" name="sort">
+            <option value="rating-desc">Rating: high to low</option>
+            <option value="rating-asc">Rating: low to high</option>
+            <option value="year-desc">Release year: newest first</option>
+            <option value="year-asc">Release year: oldest first</option>
+            <option value="title-asc">Title: A to Z</option>
+            <option value="title-desc">Title: Z to A</option>
+          </select>
+        </div>
+        <div class="field field-actions">
+          <button type="button" id="btn-clear-filters" class="btn btn-ghost">Clear filters</button>
+        </div>
+      </form>
+
+      <!-- Genre chips (rendered by script.js) -->
+      <div id="genre-chips" class="chip-row" role="group" aria-label="Quick genre filters"></div>
+
+      <p id="results-count" class="results-count" role="status" aria-live="polite"></p>
+
+      <div id="movie-grid" class="card-grid" role="list" aria-live="polite" aria-busy="false">
+        <!-- Cards rendered from the dataset, each with data-title-id -->
+      </div>
+
+      <div id="empty-results" class="empty-state" role="alert" hidden>
+        <h2 class="empty-title">No titles match your filters</h2>
+        <p>Try removing a filter, checking your spelling or searching for a different title.</p>
+        <button type="button" id="btn-empty-reset" class="btn btn-primary">Reset all filters</button>
+      </div>
+
+      <div class="load-more-row">
+        <button type="button" id="btn-load-more" class="btn btn-outline" hidden>Load more titles</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= GENRES VIEW ================= -->
+  <div id="view-genres" class="view" data-view="genres" hidden>
+    <section id="genres" class="section" aria-labelledby="genres-heading">
+      <div class="section-head"><h1 id="genres-heading">Explore genres</h1></div>
+      <ul id="genre-directory" class="category-grid"><!-- Rendered by script.js --></ul>
+    </section>
+  </div>
+
+  <!-- ================= TOP 10 VIEW ================= -->
+  <div id="view-top10" class="view" data-view="top10" hidden>
+    <section id="top10" class="section" aria-labelledby="top10-heading">
+      <div class="section-head"><h1 id="top10-heading">Top 10 lists</h1></div>
+      <div id="top10-tabs" class="chip-row" role="group" aria-label="Choose a collection"></div>
+      <h2 id="top10-list-title" class="list-title"></h2>
+      <p id="top10-list-desc" class="section-note"></p>
+      <ol id="top10-list" class="ranked-list"><!-- Ranked entries rendered by script.js --></ol>
+    </section>
+  </div>
+
+  <!-- ================= PROFILE VIEW ================= -->
+  <div id="view-profile" class="view" data-view="profile" hidden>
+    <section id="profile" class="section" aria-labelledby="profile-heading">
+      <div class="section-head"><h1 id="profile-heading">My profile</h1></div>
+
+      <!-- Logged-out message -->
+      <div id="profile-logged-out" class="empty-state" hidden>
+        <h2 class="empty-title">Log in to see your profile</h2>
+        <p>Your watchlist, ratings and reviews are saved to your account.</p>
+        <button type="button" class="btn btn-primary" data-open-dialog="login-dialog">Login</button>
+        <button type="button" class="btn btn-outline" data-open-dialog="signup-dialog">Sign Up</button>
+      </div>
+
+      <div id="profile-content" hidden>
+        <div class="profile-summary">
+          <span id="profile-avatar" class="avatar avatar-large" aria-hidden="true">U</span>
+          <dl class="profile-details">
+            <dt>Username</dt><dd id="profile-username">&ndash;</dd>
+            <dt>Email address</dt><dd id="profile-email">&ndash;</dd>
+            <dt>Account status</dt><dd id="profile-verification"><span class="status-badge">Not verified</span></dd>
+          </dl>
+          <button type="button" id="btn-edit-profile" class="btn btn-outline">Edit Profile</button>
+          <button type="button" id="btn-logout" class="btn btn-ghost">Logout</button>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Profile sections">
+          <button type="button" role="tab" id="tab-watchlist" class="tab is-active" aria-selected="true" aria-controls="panel-watchlist" data-profile-tab="watchlist">My Watchlist <span id="profile-watchlist-count" class="counter-badge">0</span></button>
+          <button type="button" role="tab" id="tab-ratings" class="tab" aria-selected="false" aria-controls="panel-ratings" tabindex="-1" data-profile-tab="ratings">My Ratings</button>
+          <button type="button" role="tab" id="tab-reviews" class="tab" aria-selected="false" aria-controls="panel-reviews" tabindex="-1" data-profile-tab="reviews">My Reviews</button>
+          <button type="button" role="tab" id="tab-settings" class="tab" aria-selected="false" aria-controls="panel-settings" tabindex="-1" data-profile-tab="settings">Account Settings</button>
+        </div>
+
+        <div id="panel-watchlist" class="tab-panel" role="tabpanel" aria-labelledby="tab-watchlist">
+          <div id="watchlist-grid" class="card-grid" role="list"></div>
+          <p id="watchlist-empty" class="empty-inline" hidden>Your watchlist is empty. Use “Add to Watchlist” on any title to save it here.</p>
+        </div>
+
+        <div id="panel-ratings" class="tab-panel" role="tabpanel" aria-labelledby="tab-ratings" hidden>
+          <ul id="my-ratings-list" class="simple-list"></ul>
+          <p id="my-ratings-empty" class="empty-inline" hidden>You have not rated any titles yet.</p>
+        </div>
+
+        <div id="panel-reviews" class="tab-panel" role="tabpanel" aria-labelledby="tab-reviews" hidden>
+          <ul id="my-reviews-list" class="simple-list"></ul>
+          <p id="my-reviews-empty" class="empty-inline" hidden>You have not written any reviews yet.</p>
+        </div>
+
+        <div id="panel-settings" class="tab-panel" role="tabpanel" aria-labelledby="tab-settings" hidden>
+
+          <form id="edit-profile-form" class="stack-form" aria-labelledby="edit-profile-heading" novalidate>
+            <h2 id="edit-profile-heading">Edit profile</h2>
+            <div class="field">
+              <label for="edit-username">Username</label>
+              <input id="edit-username" name="username" type="text" autocomplete="username" minlength="3" maxlength="30" required aria-describedby="edit-username-error">
+              <p id="edit-username-error" class="field-error" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="edit-email">Email address</label>
+              <input id="edit-email" name="email" type="email" autocomplete="email" required aria-describedby="edit-email-hint edit-email-error">
+              <p id="edit-email-hint" class="field-hint">Changing your email requires verification again.</p>
+              <p id="edit-email-error" class="field-error" role="alert"></p>
+            </div>
+            <p id="edit-profile-message" class="form-message" role="status"></p>
+            <button type="submit" class="btn btn-primary">Save changes</button>
+          </form>
+
+          <form id="privacy-settings-form" class="stack-form" aria-labelledby="privacy-settings-heading">
+            <h2 id="privacy-settings-heading">Privacy settings</h2>
+            <label class="check"><input type="checkbox" id="setting-public-profile" name="publicProfile"> Show my username on my reviews and ratings</label>
+            <label class="check"><input type="checkbox" id="setting-public-watchlist" name="publicWatchlist"> Let other people see my watchlist</label>
+            <label class="check"><input type="checkbox" id="setting-email-updates" name="emailUpdates"> Email me about account activity</label>
+            <p id="privacy-settings-message" class="form-message" role="status"></p>
+            <button type="submit" class="btn btn-primary">Save privacy settings</button>
+          </form>
+
+          <section class="danger-zone" aria-labelledby="danger-heading">
+            <h2 id="danger-heading">Account actions</h2>
+            <p>Deleting your account removes your profile, watchlist, ratings and reviews. This cannot be undone.</p>
+            <button type="button" id="btn-delete-account" class="btn btn-danger" data-open-dialog="delete-dialog">Delete Account</button>
+            <button type="button" id="btn-report-account" class="btn btn-ghost" data-report-type="account">Report an Account</button>
+          </section>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= LEGAL VIEWS ================= -->
+  <div id="view-privacy" class="view" data-view="privacy" hidden>
+    <article id="privacy-policy" class="section legal" aria-labelledby="privacy-heading">
+      <h1 id="privacy-heading">Privacy Policy</h1>
+      <p class="legal-flag" id="privacy-legal-flag"><strong>Draft for legal review.</strong> Items marked [CONFIRM] depend on the final backend and must be checked before launch. This draft makes no claim of compliance with any specific law.</p>
+      <h2>Information we collect</h2>
+      <ul>
+        <li>Account details: username, email address and a hashed password. [CONFIRM hashing method]</li>
+        <li>Activity you create: watchlist items, ratings, reviews, comments and reports.</li>
+        <li>Verification data: CAPTCHA result and email verification status. [CONFIRM CAPTCHA provider and what it receives]</li>
+        <li>Technical data needed to run and protect the site, such as security and error logs. [CONFIRM what is logged and for how long]</li>
+      </ul>
+      <h2>How we use it</h2>
+      <ul>
+        <li>To create and secure your account and show your saved lists.</li>
+        <li>To display ratings and reviews and to review reports of misuse.</li>
+        <li>To prevent spam and fake accounts.</li>
+      </ul>
+      <p>CINEMATRIX does not show advertisements. [CONFIRM whether any data is shared with third parties]</p>
+      <h2>Your choices</h2>
+      <p>You can edit your profile, change privacy settings and delete your account from Account Settings. [CONFIRM retention period after deletion]</p>
+      <h2>Contact</h2>
+      <p id="privacy-contact">[CONFIRM contact email for privacy requests]</p>
+      <p><a href="#home" data-nav="home">Back to home</a></p>
+    </article>
+  </div>
+
+  <div id="view-terms" class="view" data-view="terms" hidden>
+    <article id="terms-conditions" class="section legal" aria-labelledby="terms-heading">
+      <h1 id="terms-heading">Terms and Conditions</h1>
+      <p class="legal-flag" id="terms-legal-flag"><strong>Draft for legal review.</strong> [CONFIRM] items must be completed before launch.</p>
+      <h2>Using CINEMATRIX</h2>
+      <p>CINEMATRIX is an information and discovery service. It does not host or link to full-length films. Trailers are linked or embedded only from official or authorized sources.</p>
+      <h2>Your account</h2>
+      <p>You are responsible for keeping your password private and for activity under your account. You must provide a valid email address.</p>
+      <h2>Reviews and comments</h2>
+      <p>Write only your own opinions. Do not post hateful, abusive, unlawful or misleading content, spoilers without a warning, or content that copies someone else’s work. We may remove content and restrict accounts that break these rules.</p>
+      <h2>Ratings and information</h2>
+      <p>Reference ratings come from the sources named on each title. Community ratings come from CINEMATRIX users. Details may contain errors; you can report them.</p>
+      <h2>Changes and contact</h2>
+      <p id="terms-contact">[CONFIRM governing law, change policy and contact details]</p>
+      <p><a href="#home" data-nav="home">Back to home</a></p>
+    </article>
+  </div>
+
+  <div id="view-info" class="view" data-view="info" hidden>
+    <article id="info-page" class="section legal" aria-labelledby="info-heading">
+      <h1 id="info-heading">About, contact and content information</h1>
+      <section id="about" aria-labelledby="about-heading">
+        <h2 id="about-heading">About CINEMATRIX</h2>
+        <p>CINEMATRIX is an independent platform for discovering films, shows and anime. It is built to be clean, ad-free and easy to use.</p>
+      </section>
+      <section id="contact" aria-labelledby="contact-heading">
+        <h2 id="contact-heading">Contact</h2>
+        <p id="contact-details">[CONFIRM contact email or form]</p>
+      </section>
+      <section id="content-info" aria-labelledby="content-info-heading">
+        <h2 id="content-info-heading">Content and rating information</h2>
+        <p>Plot summaries are written for CINEMATRIX. The reference rating is taken from a named external source and is shown for comparison. The community rating is the average of ratings from CINEMATRIX users. Cast and director names are shown only when verified; otherwise a placeholder is displayed.</p>
+      </section>
+      <p><a href="#home" data-nav="home">Back to home</a></p>
+    </article>
+  </div>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer id="site-footer" class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <p class="logo-text"><span class="logo-cine">CINE</span><span class="logo-matrix">MATRIX</span></p>
+      <p>Discover what to watch next. No ads. No clutter.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <ul class="footer-list">
+        <li><a href="#about" data-nav="info" data-scroll="about">About Cinematrix</a></li>
+        <li><a href="#contact" data-nav="info" data-scroll="contact">Contact</a></li>
+        <li><a href="#privacy-policy" data-nav="privacy">Privacy Policy</a></li>
+        <li><a href="#terms-conditions" data-nav="terms">Terms and Conditions</a></li>
+        <li><a href="#content-info" data-nav="info" data-scroll="content-info">Content and Rating Information</a></li>
+        <li><button type="button" id="btn-report-issue" class="link-button" data-report-type="issue">Report an Issue</button></li>
+      </ul>
+    </nav>
+  </div>
+  <p class="footer-legal">&copy; <span id="footer-year">2026</span> CINEMATRIX. Film titles, posters and trademarks belong to their respective owners.</p>
+</footer>
+
+<!-- =============== DIALOGS =============== -->
+
+<!-- Movie details -->
+<dialog id="movie-dialog" class="dialog dialog-large" aria-labelledby="detail-title" aria-describedby="detail-plot">
+  <div class="dialog-header">
+    <h2 id="detail-title" class="dialog-title">Title</h2>
+    <button type="button" class="btn btn-icon dialog-close" data-close-dialog aria-label="Close movie details">&times;</button>
+  </div>
+  <div class="dialog-body detail-layout" id="detail-body" data-title-id="">
+    <figure class="detail-poster">
+      <img id="detail-poster" src="" alt="" width="300" height="450">
+      <figcaption id="detail-poster-caption" class="visually-hidden">Poster</figcaption>
+    </figure>
+
+    <div class="detail-main">
+      <p class="detail-meta"><span id="detail-year">Year</span> <span id="detail-type">Type</span> <span id="detail-runtime"></span></p>
+      <ul id="detail-genres" class="tag-list" aria-label="Genres"></ul>
+
+      <section class="detail-block" aria-labelledby="detail-about-heading">
+        <h3 id="detail-about-heading">Plot and cast</h3>
+        <p id="detail-plot"></p>
+        <dl class="detail-credits">
+          <dt>Cast</dt><dd id="detail-cast">Cast information not yet verified.</dd>
+          <dt>Director</dt><dd id="detail-director">Director information not yet verified.</dd>
+        </dl>
+      </section>
+
+      <section class="detail-block ratings-block" aria-labelledby="detail-ratings-heading">
+        <h3 id="detail-ratings-heading">Ratings</h3>
+        <dl class="rating-summary">
+          <div><dt>Reference rating</dt><dd id="detail-reference-rating">&ndash;</dd><dd id="detail-reference-source" class="field-hint"></dd></div>
+          <div><dt>Cinematrix community rating</dt><dd id="detail-community-rating">&ndash;</dd></div>
+          <div><dt>Number of community ratings</dt><dd id="detail-rating-count">0</dd></div>
+        </dl>
+
+        <form id="rating-form" class="rating-form" aria-label="Rate this title">
+          <fieldset class="star-rating">
+            <legend>Your rating</legend>
+            <input type="radio" id="rate-5" name="user-rating" value="5"><label for="rate-5"><span aria-hidden="true">&#9733;</span><span class="visually-hidden">5 out of 5</span></label>
+            <input type="radio" id="rate-4" name="user-rating" value="4"><label for="rate-4"><span aria-hidden="true">&#9733;</span><span class="visually-hidden">4 out of 5</span></label>
+            <input type="radio" id="rate-3" name="user-rating" value="3"><label for="rate-3"><span aria-hidden="true">&#9733;</span><span class="visually-hidden">3 out of 5</span></label>
+            <input type="radio" id="rate-2" name="user-rating" value="2"><label for="rate-2"><span aria-hidden="true">&#9733;</span><span class="visually-hidden">2 out of 5</span></label>
+            <input type="radio" id="rate-1" name="user-rating" value="1"><label for="rate-1"><span aria-hidden="true">&#9733;</span><span class="visually-hidden">1 out of 5</span></label>
+          </fieldset>
+          <button type="submit" id="btn-submit-rating" class="btn btn-outline">Save rating</button>
+          <p id="rating-message" class="form-message" role="status"></p>
+        </form>
+      </section>
+
+      <div class="detail-actions">
+        <button type="button" id="btn-watchlist-add" class="btn btn-primary">Add to Watchlist</button>
+        <button type="button" id="btn-watchlist-remove" class="btn btn-outline" hidden>Remove from Watchlist</button>
+        <button type="button" id="btn-report-title" class="btn btn-ghost" data-report-type="content">Report</button>
+      </div>
+    </div>
+
+    <section id="trailer-section" class="detail-block detail-wide" aria-labelledby="trailer-heading">
+      <h3 id="trailer-heading">Official trailer</h3>
+      <div id="trailer-container" class="trailer-container">
+        <!-- script.js inserts an official YouTube embed or link here. Never add links to full-length pirated films. -->
+      </div>
+      <p id="trailer-empty" class="empty-inline" hidden>No official trailer available yet.</p>
+    </section>
+
+    <!-- Reviews and comments -->
+    <section id="reviews-section" class="detail-block detail-wide" aria-labelledby="reviews-heading">
+      <h3 id="reviews-heading">User reviews</h3>
+      <p id="reviews-moderation-message" class="form-message" role="status"></p>
+
+      <form id="review-form" class="stack-form" aria-labelledby="write-review-heading" novalidate>
+        <h4 id="write-review-heading">Write a review</h4>
+        <div class="field">
+          <label for="review-rating">Your rating</label>
+          <select id="review-rating" name="rating" required aria-describedby="review-rating-error">
+            <option value="">Choose a rating</option>
+            <option value="5">5 – Excellent</option>
+            <option value="4">4 – Very good</option>
+            <option value="3">3 – Good</option>
+            <option value="2">2 – Weak</option>
+            <option value="1">1 – Poor</option>
+          </select>
+          <p id="review-rating-error" class="field-error" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="review-text">Review</label>
+          <textarea id="review-text" name="review" rows="5" minlength="20" maxlength="2000" required aria-describedby="review-text-hint review-text-error"></textarea>
+          <p id="review-text-hint" class="field-hint">20 to 2000 characters. Mark spoilers clearly.</p>
+          <p id="review-text-error" class="field-error" role="alert"></p>
+        </div>
+        <label class="check"><input type="checkbox" id="review-spoiler" name="spoiler"> This review contains spoilers</label>
+        <p id="review-form-login-note" class="field-hint" hidden>You need to log in to write a review.</p>
+        <button type="submit" id="btn-submit-review" class="btn btn-primary">Submit review</button>
+      </form>
+
+      <ul id="review-list" class="review-list" aria-live="polite">
+        <!-- Each review: reviewer username, date, rating, text, Report Review button -->
+      </ul>
+      <p id="reviews-empty" class="empty-inline" hidden>No reviews yet. Be the first to write one.</p>
+
+      <h4 id="comments-heading">Comments</h4>
+      <div id="comments-container" class="comments-container" aria-labelledby="comments-heading">
+        <ul id="comment-list" class="comment-list"></ul>
+        <form id="comment-form" class="stack-form" novalidate>
+          <div class="field">
+            <label for="comment-text">Add a comment</label>
+            <textarea id="comment-text" name="comment" rows="3" maxlength="500" required aria-describedby="comment-text-error"></textarea>
+            <p id="comment-text-error" class="field-error" role="alert"></p>
+          </div>
+          <button type="submit" class="btn btn-outline">Post comment</button>
+        </form>
+      </div>
+    </section>
+  </div>
+</dialog>
+
+<!-- Sign up -->
+<dialog id="signup-dialog" class="dialog" aria-labelledby="signup-title">
+  <div class="dialog-header">
+    <h2 id="signup-title" class="dialog-title">Create your account</h2>
+    <button type="button" class="btn btn-icon dialog-close" data-close-dialog aria-label="Close sign up">&times;</button>
+  </div>
+  <form id="signup-form" class="dialog-body stack-form" novalidate>
+    <p id="signup-form-error" class="form-message form-message-error" role="alert"></p>
+    <div class="field">
+      <label for="signup-username">Username</label>
+      <input id="signup-username" name="username" type="text" autocomplete="username" minlength="3" maxlength="30" required aria-describedby="signup-username-error">
+      <p id="signup-username-error" class="field-error" role="alert"></p>
+    </div>
+    <div class="field">
+      <label for="signup-email">Email address</label>
+      <input id="signup-email" name="email" type="email" autocomplete="email" required aria-describedby="signup-email-error">
+      <p id="signup-email-error" class="field-error" role="alert"></p>
+    </div>
+    <div class="field">
+      <label for="signup-password">Password</label>
+      <input id="signup-password" name="password" type="password" autocomplete="new-password" minlength="8" required aria-describedby="signup-password-hint signup-password-error">
+      <p id="signup-password-hint" class="field-hint">At least 8 characters.</p>
+      <p id="signup-password-error" class="field-error" role="alert"></p>
+    </div>
+    <div class="field">
+      <label for="signup-confirm">Confirm password</label>
+      <input id="signup-confirm" name="confirmPassword" type="password" autocomplete="new-password" required aria-describedby="signup-confirm-error">
+      <p id="signup-confirm-error" class="field-error" role="alert"></p>
+    </div>
+    <!-- Integration point for a real CAPTCHA service (e.g. hCaptcha, reCAPTCHA, Turnstile).
+         The token must be verified by the backend. Do not replace with a plain checkbox. -->
+    <div id="signup-captcha" class="captcha-container" data-captcha-container data-captcha-action="signup" aria-label="CAPTCHA verification">
+      <p class="field-hint">CAPTCHA will load here.</p>
+    </div>
+    <p id="signup-captcha-error" class="field-error" role="alert"></p>
+    <div class="field">
+      <label class="check"><input id="signup-privacy" name="privacy" type="checkbox" required aria-describedby="signup-privacy-error"> I have read and agree to the <a href="#privacy-policy" data-nav="privacy" data-close-dialogs>Privacy Policy</a> and <a href="#terms-conditions" data-nav="terms" data-close-dialogs>Terms and Conditions</a>.</label>
+      <p id="signup-privacy-error" class="field-error" role="alert"></p>
+    </div>
+    <button type="submit" id="btn-create-account" class="btn btn-primary btn-block">Create Account</button>
+    <p class="dialog-switch">Already have an account? <button type="button" class="link-button" data-switch-dialog="login-dialog">Login</button></p>
+  </form>
+</dialog>
+
+<!-- Login -->
+<dialog id="login-dialog" class="dialog" aria-labelledby="login-title">
+  <div class="dialog-header">
+    <h2 id="login-title" class="dialog-title">Login</h2>
+    <button type="button" class="btn btn-icon dialog-close" data-close-dialog aria-label="Close login">&times;</button>
+  </div>
+  <form id="login-form" class="dialog-body stack-form" novalidate>
+    <p id="login-form-error" class="form-message form-message-error" role="alert"></p>
+    <div class="field">
+      <label for="login-email">Email address</label>
+      <input id="login-email" name="email" type="email" autocomplete="email" required aria-describedby="login-email-error">
+      <p id="login-email-error" class="field-error" role="alert"></p>
+    </div>
+    <div class="field">
+      <label for="login-password">Password</label>
+      <input id="login-password" name="password" type="password" autocomplete="current-password" required aria-describedby="login-password-error">
+      <p id="login-password-error" class="field-error" role="alert"></p>
+    </div>
+    <!-- Shown only when the backend asks for it; verify the response server-side -->
+    <div id="login-captcha" class="captcha-container" data-captcha-container data-captcha-action="login" hidden aria-label="CAPTCHA verification">
+      <p class="field-hint">CAPTCHA will load here when required.</p>
+    </div>
+    <button type="submit" id="btn-login-submit" class="btn btn-primary btn-block">Login</button>
+    <p class="dialog-switch"><button type="button" class="link-button" data-switch-dialog="reset-dialog">Forgot Password?</button></p>
+    <p class="dialog-switch">New to CINEMATRIX? <button type="button" class="link-button" data-switch-dialog="signup-dialog">Sign Up</button></p>
+  </form>
+</dialog>
+
+<!-- Email verification -->
+<dialog id="verify-dialog" class="dialog" aria-labelledby="verify-title">
+  <div class="dialog-header">
+    <h2 id="verify-title" class="dialog-title">Verify your email</h2>
+    <button type="button" class="btn btn-icon dialog-close" data-close-dialog aria-label="Close email verification">&times;</button>
+  </div>
+  <div class="dialog-body">
+    <div id="verify-pending" class="verify-state">
+      <p>We sent a verification link to <strong id="verify-email-address">your email address</strong>. Open the link to activate your account.</p>
+      <button type="button" id="btn-resend-verification" class="btn btn-outline">Resend verification email</button>
+      <p id="verify-resend-message" class="form-message" role="status"></p>
+    </div>
+    <div id="verify-success" class="verify-state" hidden>
+      <p>Your email is verified. You can now use all account features.</p>
+      <button type="button" class="btn btn-primary" data-close-dialog>Continue</button>
+    </div>
+    <p id="verify-error" class="form-message form-message-error" role="alert"></p>
+  </div>
+</dialog>
+
+<!-- Password reset -->
+<dialog id="reset-dialog" class="dialog" aria-labelledby="reset-title">
+  <div class="dialog-header">
+    <h2 id="reset-title" class="dialog-title">Reset your password</h2>
+    <button type="button" class="btn btn-icon dialog-close" data-close-dialog aria-label="Close password reset">&times;</button>
+  </div>
+  <form id="reset-form" class="dialog-body stack-form" novalidate>
+    <p>Enter your account email and we will send a reset link.</p>
+    <div class="field">
+      <label for="reset-email">Email address</label>
+      <input id="reset-email" name="email" type="email" autocomplete="email" required aria-describedby="reset-email-error">
+      <p id="reset-email-error" class="field-error" role="alert"></p>
+    </div>
+    <p id="reset-success" class="form-message form-message-success" role="status" hidden>If an account exists for that email, a reset link has been sent.</p>
+    <p id="reset-error" class="form-message form-message-error" role="alert"></p>
+    <button type="submit" class="btn btn-primary btn-block">Send reset link</button>
+    <p class="dialog-switch"><button type="button" class="link-button" data-switch-dialog="login-dialog">Back to Login</button></p>
+  </form>
+</dialog>
+
+<!-- Report content / review / account / issue -->
+<dialog id="report-dialog" class="dialog" aria-labelledby="report-title">
+  <div class="dialog-header">
+    <h2 id="report-title" class="dialog-title">Report content</h2>
+    <button type="button" class="btn btn-icon dialog-close" data-close-dialog aria-label="Close report form">&times;</button>
+  </div>
+  <form id="report-form" class="dialog-body stack-form" novalidate>
+    <input type="hidden" id="report-kind" name="kind" value="content">
+    <input type="hidden" id="report-target-id" name="targetId" value="">
+    <p id="report-target-label" class="field-hint"></p>
+    <div class="field">
+      <label for="report-reason">Reason</label>
+      <select id="report-reason" name="reason" required aria-describedby="report-reason-error">
+        <option value="">Choose a reason</option>
+        <option value="incorrect-info">Incorrect information</option>
+        <option value="spam">Spam or fake account</option>
+        <option value="abuse">Abusive or hateful</option>
+        <option value="spoiler">Unmarked spoiler</option>
+        <option value="copyright">Copyright concern</option>
+        <option value="piracy">Link to pirated content</option>
+        <option value="other">Other</option>
+      </select>
+      <p id="report-reason-error" class="field-error" role="alert"></p>
+    </div>
+    <div class="field">
+      <label for="report-details">Details</label>
+      <textarea id="report-details" name="details" rows="4" maxlength="1000" required aria-describedby="report-details-error"></textarea>
+      <p id="report-details-error" class="field-error" role="alert"></p>
+    </div>
+    <p id="report-message" class="form-message" role="status"></p>
+    <button type="submit" class="btn btn-primary btn-block">Send report</button>
+  </form>
+</dialog>
+
+<!-- Delete account -->
+<dialog id="delete-dialog" class="dialog" aria-labelledby="delete-title" aria-describedby="delete-desc">
+  <div class="dialog-header">
+    <h2 id="delete-title" class="dialog-title">Delete your account</h2>
+    <button type="button" class="btn btn-icon dialog-close" data-close-dialog aria-label="Close account deletion">&times;</button>
+  </div>
+  <form id="delete-form" class="dialog-body stack-form" novalidate>
+    <p id="delete-desc">This permanently removes your profile, watchlist, ratings and reviews. This cannot be undone.</p>
+    <div class="field">
+      <label for="delete-password">Enter your password to confirm</label>
+      <input id="delete-password" name="password" type="password" autocomplete="current-password" required aria-describedby="delete-error">
+      <p id="delete-error" class="field-error" role="alert"></p>
+    </div>
+    <div class="dialog-actions">
+      <button type="button" class="btn btn-ghost" data-close-dialog>Cancel</button>
+      <button type="submit" id="btn-confirm-delete" class="btn btn-danger">Delete my account</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- =============== TEMPLATES (cloned by script.js) =============== -->
+
+<template id="movie-card-template">
+  <article class="movie-card" role="listitem" data-title-id="">
+    <button type="button" class="card-open" data-action="open-details">
+      <img class="card-poster" src="" alt="" width="300" height="450" loading="lazy">
+      <span class="card-badge" hidden>Coming soon</span>
+    </button>
+    <div class="card-body">
+      <h3 class="card-title"></h3>
+      <p class="card-meta"><span class="card-year"></span> <span class="card-genre"></span></p>
+      <p class="card-rating"><span class="card-rating-label">Rating</span> <span class="card-rating-value"></span></p>
+      <button type="button" class="btn btn-outline btn-small" data-action="toggle-watchlist" aria-pressed="false">Add to Watchlist</button>
+    </div>
+  </article>
+</template>
+
+<template id="review-template">
+  <li class="review-item" data-review-id="">
+    <header class="review-head">
+      <strong class="review-user"></strong>
+      <time class="review-date" datetime=""></time>
+      <span class="review-rating"></span>
+    </header>
+    <p class="review-text"></p>
+    <button type="button" class="btn btn-ghost btn-small" data-action="report-review" data-report-type="review">Report Review</button>
+  </li>
+</template>
+
+<template id="top10-entry-template">
+  <li class="ranked-item" data-title-id="">
+    <button type="button" class="ranked-open" data-action="open-details">
+      <span class="ranked-title"></span>
+      <span class="ranked-meta"></span>
+    </button>
+  </li>
+</template>
+
+</body>
+</html>
